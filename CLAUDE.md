@@ -12,7 +12,7 @@ El código de la app vive en `frontend/`.
 - Rutas indexables: `/en` y `/es` (SIN barra final: canonical, hreflang,
   sitemap, JSON-LD y enlaces internos deben coincidir). `/` no es indexable
   (`RedirectView`, noindex).
-- `/`, `/en/` y `/es/` son 301 generados por la CloudFront Function
+- `/`, `/en/` y `/es/` son 301 (URL absoluta, conservando `?utm_…`) generados por la CloudFront Function
   `portfolio-root-redirect` (`infra/cloudfront/viewer-request.js`, se publica a
   mano, no con el deploy). `vite preview` ejecuta ese mismo archivo
   (plugin en `vite.config.js`), así que local y producción se comportan igual.

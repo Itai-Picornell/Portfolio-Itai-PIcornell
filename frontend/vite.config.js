@@ -19,11 +19,17 @@ function cloudfrontFunctionPreview() {
             const handler = new Function(`${source}; return handler`)()
 
             server.middlewares.use((req, res, next) => {
-                const [uri, query] = req.url.split('?')
-                const result = handler({ request: { uri } })
+                const [uri, query = ''] = req.url.split('?')
+                const querystring = {}
+                for (const pair of query.split('&').filter(Boolean)) {
+                    const [key, ...value] = pair.split('=')
+                    querystring[key] = { value: value.join('=') }
+                }
+                const result = handler({ request: { uri, querystring } })
                 if (result.statusCode) {
+                    // La función redirige a la URL absoluta de producción; en local, a la ruta
                     res.statusCode = result.statusCode
-                    res.setHeader('Location', result.headers.location.value)
+                    res.setHeader('Location', result.headers.location.value.replace(/^https?:\/\/[^/]+/, ''))
                     return res.end()
                 }
                 req.url = result.uri + (query ? `?${query}` : '')
