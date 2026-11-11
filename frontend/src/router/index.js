@@ -2,18 +2,22 @@
  * Configuración de rutas de Vue Router.
  *
  * Arquitectura i18n:
- *   - '/'    → RedirectView (fallback si CloudFront Function no actúa).
- *               En producción, CloudFront Functions devuelve 301 a /en en el edge.
  *   - '/en'  → HomeView con locale='en' (URL canónica)
  *   - '/es'  → HomeView con locale='es'
+ *   - '/'    → en producción no llega a la app: la CloudFront Function devuelve
+ *               301 a /en. La ruta existe solo como red de seguridad y resuelve
+ *               a /en dentro del router (History API, sin recargar la página).
+ *   - resto  → NotFoundView (CloudFront la sirve con estado 404).
  *
- * vite-ssg pre-renderiza las tres rutas como HTML estático en build time,
- * lo que da a cada idioma su propio HTML completo para crawlers y buscadores.
+ * La app no hace ninguna redirección de documento (ni meta refresh ni
+ * window.location): la única redirección del sitio es el 301 del servidor.
+ *
+ * vite-ssg pre-renderiza /en, /es y la página 404 como HTML estático.
  */
 
 // Importación lazy (mejora el tiempo de carga inicial)
 const HomeView = () => import('@/views/HomeView.vue')
-const RedirectView = () => import('@/views/RedirectView.vue')
+const NotFoundView = () => import('@/views/NotFoundView.vue')
 
 /**
  * Array de rutas. vite-ssg lo consume directamente.
@@ -21,11 +25,7 @@ const RedirectView = () => import('@/views/RedirectView.vue')
 export const routes = [
     {
         path: '/',
-        name: 'redirect',
-        component: RedirectView,
-        meta: {
-            locale: 'en',
-        },
+        redirect: '/en',
     },
     {
         path: '/en',
@@ -43,10 +43,14 @@ export const routes = [
             locale: 'es',
         },
     },
-    // Cualquier URL no encontrada redirige a la versión inglesa por defecto
+    // Cualquier otra URL: página 404
     {
         path: '/:pathMatch(.*)*',
-        redirect: '/en',
+        name: 'not-found',
+        component: NotFoundView,
+        meta: {
+            locale: 'en',
+        },
     },
 ]
 

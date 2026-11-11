@@ -1,8 +1,14 @@
 <template>
-  <!-- Hero: primera pantalla del portfolio, 100% del viewport con animaciones. -->
+  <!--
+    Hero: primera pantalla del portfolio, a pantalla completa.
+    La altura tiene un tope (60rem en móvil, 75rem en escritorio): el
+    renderizador de Google usa una ventana de miles de píxeles de alto y con
+    100vh sin tope el contenido quedaba centrado muy abajo (captura en blanco
+    en Search Console).
+  -->
   <section
     id="hero"
-    class="relative min-h-screen flex items-center justify-center overflow-hidden"
+    class="relative min-h-[min(100vh,60rem)] lg:min-h-[min(100vh,75rem)] flex items-center justify-center overflow-hidden"
     :aria-label="$t('hero.aria_section')"
   >
     <!-- Fondo decorativo -->

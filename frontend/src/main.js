@@ -20,7 +20,7 @@ import './assets/main.css'
 
 /**
  * ViteSSG reemplaza a createApp + createRouter.
- *  - Build: prerenderiza cada ruta (`/`, `/en`, `/es`) a HTML estático.
+ *  - Build: prerenderiza `/en`, `/es` y la página 404 a HTML estático.
  *  - Dev: funciona como una SPA normal.
  */
 export const createApp = ViteSSG(
