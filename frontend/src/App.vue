@@ -5,7 +5,7 @@
     <Navbar />
 
     <!-- Vista principal renderizada por el router -->
-    <div class="min-h-[85vh] flex flex-col justify-center">
+    <div class="min-h-[min(85vh,60rem)] flex flex-col justify-center">
       <router-view v-slot="{ Component }">
         <transition name="page" mode="out-in">
           <component :is="Component" />

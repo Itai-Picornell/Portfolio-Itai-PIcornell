@@ -1,17 +1,21 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
-import { readFileSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync, renameSync, rmSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 
 /**
  * Ejecuta en `vite preview` la misma CloudFront Function que producción
  * (infra/cloudfront/viewer-request.js): redirects 301 y reescrituras de
- * /en → /en/index.html. Así las auditorías SEO locales ven lo mismo que Googlebot.
+ * /en → /en/index.html, y devuelve 404 + 404.html para lo que no existe, igual
+ * que la página de error de CloudFront. Así las auditorías SEO locales ven lo
+ * mismo que Googlebot.
  */
 function cloudfrontFunctionPreview() {
     return {
         name: 'cloudfront-function-preview',
         configurePreviewServer(server) {
+            const outDir = resolve(server.config.root, server.config.build.outDir)
             const source = readFileSync(
                 fileURLToPath(new URL('../infra/cloudfront/viewer-request.js', import.meta.url)),
                 'utf8',
@@ -32,6 +36,11 @@ function cloudfrontFunctionPreview() {
                     res.setHeader('Location', result.headers.location.value.replace(/^https?:\/\/[^/]+/, ''))
                     return res.end()
                 }
+                if (!existsSync(join(outDir, decodeURIComponent(result.uri)))) {
+                    res.statusCode = 404
+                    res.setHeader('Content-Type', 'text/html; charset=utf-8')
+                    return res.end(readFileSync(join(outDir, '404.html')))
+                }
                 req.url = result.uri + (query ? `?${query}` : '')
                 next()
             })
@@ -43,7 +52,7 @@ function cloudfrontFunctionPreview() {
  * Configuración principal de Vite + vite-ssg.
  *
  * vite-ssg pre-renderiza explícitamente las rutas listadas en `includedRoutes`,
- * generando un HTML completo para cada idioma más una página de redirect en '/'.
+ * generando un HTML completo para cada idioma más la página 404.
  */
 export default defineConfig({
     plugins: [
@@ -65,8 +74,18 @@ export default defineConfig({
         // Esto permite que las URLs '/en/' y '/es/' funcionen tal cual desde S3 + CloudFront.
         dirStyle: 'nested',
         // Cada ruta genera su propio index.html con HTML completo y meta tags.
+        // '/404' cae en la ruta catch-all y genera la página de error.
         includedRoutes() {
-            return ['/', '/en', '/es']
+            return ['/en', '/es', '/404']
+        },
+        // La página 404 se publica como 404.html y como index.html: la raíz
+        // nunca se sirve como página ('/' es un 301 en CloudFront) y index.html
+        // es el documento de error configurado en la distribución.
+        onFinished() {
+            const outDir = fileURLToPath(new URL('./dist', import.meta.url))
+            renameSync(join(outDir, '404', 'index.html'), join(outDir, '404.html'))
+            rmSync(join(outDir, '404'), { recursive: true })
+            copyFileSync(join(outDir, '404.html'), join(outDir, 'index.html'))
         },
     },
     build: {

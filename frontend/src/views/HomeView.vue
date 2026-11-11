@@ -51,6 +51,9 @@ useHead({
     title,
     meta: [
         { name: 'description', content: description },
+        // Explícito: al llegar desde la página 404 (noindex) sin recargar,
+        // la etiqueta debe volver a su valor indexable.
+        { name: 'robots', content: 'index, follow, max-image-preview:large' },
 
         // Open Graph (Facebook, LinkedIn, WhatsApp, Slack, etc.)
         { property: 'og:type', content: 'website' },
