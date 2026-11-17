@@ -12,8 +12,8 @@ export const certifications = [
         issuer: 'Amazon Web Services',
         status: 'obtained',
         badge: '/aws-solutions-architect-associate.webp',
-        verificationCode: '',
-        verificationUrl: '',
+        verificationCode: 'b6b82751-6d77-4b20-9621-8231f39b6b89',
+        verificationUrl: 'https://www.credly.com/badges/b6b82751-6d77-4b20-9621-8231f39b6b89',
     },
     {
         id: 1,
