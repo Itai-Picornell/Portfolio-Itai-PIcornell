@@ -9,15 +9,16 @@ El código de la app vive en `frontend/`.
 - Auditar SIEMPRE el build SSG, nunca `npm run dev` (dev es una SPA con el HTML
   vacío y daría falsos `THIN_INITIAL_HTML`):
   `cd frontend && npm run seo:serve` → `http://localhost:4173`.
-- Rutas indexables: `/en` y `/es` (SIN barra final: canonical, hreflang,
-  sitemap, JSON-LD y enlaces internos deben coincidir).
-- La única redirección del sitio es el 301 del servidor: `/`, `/index.html`,
-  `/en/` y `/es/` → URL absoluta sin barra, conservando `?utm_…`. Lo genera la
-  CloudFront Function `portfolio-root-redirect`
-  (`infra/cloudfront/viewer-request.js`, se publica a mano, no con el deploy).
-  La app NO debe redirigir por su cuenta (ni meta refresh ni `window.location`):
-  Google lo cuenta como una redirección más (la antigua página de error con
-  meta refresh aparecía como "Movido (otro)" en las estadísticas de rastreo).
+- Rutas indexables: `/` (inglés, x-default) y `/es` (español). Canonical,
+  hreflang, sitemap, JSON-LD y enlaces internos deben usar exactamente esas URLs.
+- La página principal NO redirige (Google marcaba "Error de redirección" en la
+  raíz cuando hacía 301 a `/en`). Las únicas redirecciones son 301 del servidor,
+  con URL absoluta y conservando `?utm_…`: `/en`, `/en/`, `/index.html` → `/` y
+  `/es/` → `/es`. Las genera la CloudFront Function `portfolio-root-redirect`
+  (`infra/cloudfront/viewer-request.js`, se publica a mano, no con el deploy),
+  que además sirve `/` desde `en/index.html` y `/es` desde `es/index.html`.
+  Código y función deben publicarse a la vez: por separado se contradicen.
+  La app NO debe redirigir por su cuenta (ni meta refresh ni `window.location`).
 - Página 404: `NotFoundView` (noindex). El build la escribe en `dist/404.html` y
   en `dist/index.html`, que es el documento de error de CloudFront (403/404 →
   `/index.html` con estado 404).
@@ -27,4 +28,4 @@ El código de la app vive en `frontend/`.
 - `vite preview` ejecuta la misma función y devuelve 404 + `404.html` para lo
   que no existe (plugin en `vite.config.js`): local y producción se comportan
   igual.
-- Ejemplo: `/seo-check http://localhost:4173 https://portfolio.itaipicornell.com /en /es /`
+- Ejemplo: `/seo-check http://localhost:4173 https://portfolio.itaipicornell.com / /es /en`

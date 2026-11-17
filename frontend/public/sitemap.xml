@@ -3,37 +3,40 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
-  <!-- Versión inglesa (x-default) -->
+  <!-- Inglés: página principal (x-default) -->
   <url>
-    <loc>https://portfolio.itaipicornell.com/en</loc>
-    <lastmod>2026-11-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.itaipicornell.com/en" />
+    <loc>https://portfolio.itaipicornell.com/</loc>
+    <lastmod>2026-11-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.itaipicornell.com/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://portfolio.itaipicornell.com/es" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio.itaipicornell.com/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio.itaipicornell.com/" />
     <image:image>
       <image:loc>https://portfolio.itaipicornell.com/Perfil.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://portfolio.itaipicornell.com/aws-solutions-architect-associate.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://portfolio.itaipicornell.com/comptia-security-plus.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://portfolio.itaipicornell.com/projects/Diagrama_Portfolio.svg</image:loc>
+      <image:loc>https://portfolio.itaipicornell.com/projects/FamilyHub.svg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://portfolio.itaipicornell.com/projects/Gienco_Web.svg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://portfolio.itaipicornell.com/projects/FamilyHub.svg</image:loc>
+      <image:loc>https://portfolio.itaipicornell.com/projects/Diagrama_Portfolio.svg</image:loc>
     </image:image>
   </url>
 
-  <!-- Versión española -->
+  <!-- Español -->
   <url>
     <loc>https://portfolio.itaipicornell.com/es</loc>
-    <lastmod>2026-11-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.itaipicornell.com/en" />
+    <lastmod>2026-11-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.itaipicornell.com/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://portfolio.itaipicornell.com/es" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio.itaipicornell.com/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio.itaipicornell.com/" />
   </url>
 
 </urlset>

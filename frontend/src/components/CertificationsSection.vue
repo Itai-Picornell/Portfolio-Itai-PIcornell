@@ -56,10 +56,10 @@
 
             <!-- Footer: verificación -->
             <div
-              v-if="cert.status !== 'pending'"
+              v-if="cert.status !== 'pending' && cert.verificationUrl"
               class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-gray-200"
             >
-              <div class="text-xs text-gray-500">
+              <div v-if="cert.verificationCode" class="text-xs text-gray-500">
                 <span class="font-medium text-gray-500">{{ $t('certifications_section.verification_code') }}:</span>
                 <span class="ml-2 font-mono">{{ cert.verificationCode }}</span>
               </div>

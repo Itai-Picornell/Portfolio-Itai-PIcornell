@@ -48,7 +48,7 @@ jobs:
         run: npm ci
 
       # ── Paso 4: Genera el build de producción optimizado ──
-      # vite-ssg pre-renderiza /en, /es y la página 404 en dist/
+      # vite-ssg pre-renderiza / (inglés, guardado en en/index.html), /es y la página 404 en dist/
       - name: Build for production
         working-directory: frontend
         run: npm run build
