@@ -1,7 +1,7 @@
 <template>
   <!--
     Selector de idioma del portfolio.
-    Cada botón es un <RouterLink> a /en o /es. Sin cookies, sin JS pesado:
+    Cada botón es un <RouterLink> a / (inglés) o /es. Sin cookies, sin JS pesado:
     el idioma está codificado en la URL.
   -->
   <div
@@ -10,7 +10,7 @@
     :aria-label="$t('language_switcher.aria')"
   >
     <RouterLink
-      to="/en"
+      to="/"
       :class="[
         'px-2.5 py-1 text-xs font-semibold transition-colors duration-200',
         currentLocale === 'en'

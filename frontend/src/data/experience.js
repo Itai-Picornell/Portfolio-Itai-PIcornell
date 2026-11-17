@@ -11,8 +11,8 @@ export const workExperience = [
     {
         id: 1,
         title: {
-            en: 'Web Developer Intern',
-            es: 'Desarrollador Web en prácticas',
+            en: 'Backend Developer (Intern)',
+            es: 'Desarrollador Backend (en prácticas)',
         },
         company: 'ClickToTravel',
         period: {
@@ -37,7 +37,7 @@ export const education = [
             en: 'BSc Cyber Security (Hons)',
             es: 'BSc Cyber Security (Hons)',
         },
-        institution: 'University of York',
+        institution: 'York St John University',
         period: {
             en: 'September 2026 - June 2027',
             es: 'Septiembre 2026 - Junio 2027',

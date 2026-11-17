@@ -2,17 +2,16 @@
  * Configuración de rutas de Vue Router.
  *
  * Arquitectura i18n:
- *   - '/en'  → HomeView con locale='en' (URL canónica)
- *   - '/es'  → HomeView con locale='es'
- *   - '/'    → en producción no llega a la app: la CloudFront Function devuelve
- *               301 a /en. La ruta existe solo como red de seguridad y resuelve
- *               a /en dentro del router (History API, sin recargar la página).
+ *   - '/'    → HomeView en inglés (URL canónica y x-default). No redirige.
+ *   - '/es'  → HomeView en español.
+ *   - '/en'  → en producción no llega a la app: la CloudFront Function devuelve
+ *               301 a '/'. La ruta existe solo para la navegación interna.
  *   - resto  → NotFoundView (CloudFront la sirve con estado 404).
  *
  * La app no hace ninguna redirección de documento (ni meta refresh ni
- * window.location): la única redirección del sitio es el 301 del servidor.
+ * window.location): las únicas redirecciones del sitio son los 301 del servidor.
  *
- * vite-ssg pre-renderiza /en, /es y la página 404 como HTML estático.
+ * vite-ssg pre-renderiza '/', '/es' y la página 404 como HTML estático.
  */
 
 // Importación lazy (mejora el tiempo de carga inicial)
@@ -25,10 +24,6 @@ const NotFoundView = () => import('@/views/NotFoundView.vue')
 export const routes = [
     {
         path: '/',
-        redirect: '/en',
-    },
-    {
-        path: '/en',
         name: 'home-en',
         component: HomeView,
         meta: {
@@ -42,6 +37,10 @@ export const routes = [
         meta: {
             locale: 'es',
         },
+    },
+    {
+        path: '/en',
+        redirect: '/',
     },
     // Cualquier otra URL: página 404
     {

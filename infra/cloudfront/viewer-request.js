@@ -6,42 +6,51 @@
  * (consola de CloudFront o `aws cloudfront update-function` + `publish-function`).
  * Runtime: cloudfront-js-2.0.
  *
- * Objetivo SEO: una única URL por idioma, la misma que declaran el canonical,
- * los hreflang y el sitemap (sin barra final):
- *   /                → 301 https://portfolio.itaipicornell.com/en
- *   /index.html      → 301 …/en
- *   /en/, /es/       → 301 …/en, …/es
- *   /en/index.html   → 301 …/en   (ídem /es/index.html)
- *   /en, /es         → reescritura interna a /<locale>/index.html (S3 + OAC
- *                      no resuelve índices de directorio)
- * Las redirecciones usan URL absoluta y conservan la query string (?utm_…).
+ * Una única URL por idioma, la misma que declaran canonical, hreflang y sitemap:
+ *   /      → inglés (x-default). La página principal NO redirige.
+ *   /es    → español.
+ *
+ * Reescrituras internas (el visitante y Google ven 200 en la URL pedida):
+ *   /      → /en/index.html   (el HTML en inglés se guarda en en/; index.html
+ *                              es la página 404, documento de error de la
+ *                              distribución)
+ *   /es    → /es/index.html
+ *
+ * Redirecciones 301 (URL absoluta, conservando ?utm_…):
+ *   /en, /en/, /en/index.html, /index.html → /
+ *   /es/, /es/index.html                   → /es
  */
 var SITE_URL = 'https://portfolio.itaipicornell.com';
-var LOCALES = { en: true, es: true };
 
 function handler(event) {
     var request = event.request;
     var uri = request.uri;
 
+    if (uri === '/') {
+        request.uri = '/en/index.html';
+        return request;
+    }
+    if (uri === '/es') {
+        request.uri = '/es/index.html';
+        return request;
+    }
+
     var query = queryString(request.querystring);
 
-    if (uri === '/' || uri === '/index.html') {
-        return redirect(SITE_URL + '/en' + query);
+    if (uri === '/index.html' || /^\/en(\/|\/index\.html)?$/.test(uri)) {
+        return redirect(SITE_URL + '/' + query);
+    }
+    if (/^\/es\/(index\.html)?$/.test(uri)) {
+        return redirect(SITE_URL + '/es' + query);
     }
 
-    // /en/ y /en/index.html → /en (ídem es)
-    var match = uri.match(/^\/([a-z]{2})\/(index\.html)?$/);
-    if (match && LOCALES[match[1]]) {
-        return redirect(SITE_URL + '/' + match[1] + query);
-    }
-
-    // Directorios → su index.html; rutas sin extensión → <ruta>/index.html
+    // Resto: directorios → su index.html; rutas sin extensión → <ruta>/index.html.
+    // Lo que no existe en S3 devuelve 403 y CloudFront sirve la página 404.
     if (uri.endsWith('/')) {
         request.uri = uri + 'index.html';
     } else if (uri.indexOf('.') === -1) {
         request.uri = uri + '/index.html';
     }
-
     return request;
 }
 

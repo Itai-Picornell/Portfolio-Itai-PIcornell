@@ -1,7 +1,7 @@
 {
   "head": {
     "title": "Itai Picornell — Portafolio de Cloud y Ciberseguridad",
-    "description": "Portafolio de Itai Picornell: proyectos de arquitectura cloud y ciberseguridad. Certificado CompTIA Security+, preparando AWS Solutions Architect Associate.",
+    "description": "Portafolio de Itai Picornell: proyectos de arquitectura cloud y ciberseguridad. AWS Certified Solutions Architect – Associate y CompTIA Security+.",
     "image_alt": "Foto de Itai Picornell"
   },
   "nav": {
@@ -21,7 +21,7 @@
   },
   "hero": {
     "greeting": "Hola, soy",
-    "bio": "Apasionado de la Arquitectura en la Nube y la Ciberseguridad. Certificado en CompTIA Security+, actualmente preparando el AWS Solutions Architect Associate.",
+    "bio": "Apasionado de la Arquitectura en la Nube y la Ciberseguridad. AWS Certified Solutions Architect – Associate y CompTIA Security+, cursando el último año del BSc (Hons) en Ciberseguridad en York St John University.",
     "cta": "Ver mis proyectos",
     "aria_section": "Presentación principal"
   },
