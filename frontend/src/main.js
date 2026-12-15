@@ -15,6 +15,10 @@ import App from './App.vue'
 import { routes, scrollBehavior } from './router'
 import { i18n, SUPPORTED_LOCALES } from './i18n'
 
+// Fuentes servidas desde el propio dominio: Google Fonts recibiría la IP de cada visitante
+import '@fontsource-variable/inter'
+import '@fontsource/jetbrains-mono/400.css'
+
 // Estilos globales (Tailwind + variables personalizadas)
 import './assets/main.css'
 

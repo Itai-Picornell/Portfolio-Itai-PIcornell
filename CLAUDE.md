@@ -29,3 +29,15 @@ El código de la app vive en `frontend/`.
   que no existe (plugin en `vite.config.js`): local y producción se comportan
   igual.
 - Ejemplo: `/seo-check http://localhost:4173 https://portfolio.itaipicornell.com / /es /en`
+
+## Tests
+
+- `cd frontend && npm run build && npm test`: comprueba la CloudFront Function y
+  el `lang`, título, canonical y robots de cada página del build
+  (`frontend/tests/site.test.js`). El deploy los ejecuta antes de subir nada.
+
+## Privacidad
+
+- Las fuentes (Inter, JetBrains Mono) se sirven desde el propio dominio con
+  `@fontsource`. No volver a Google Fonts: envía la IP de cada visitante a Google
+  sin consentimiento.

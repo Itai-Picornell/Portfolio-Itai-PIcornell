@@ -20,7 +20,7 @@
 
       <!-- Overlay hover -->
       <div
-        class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100
+        class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100
                transition-opacity duration-300 flex items-center justify-center gap-4"
       >
         <button
@@ -135,9 +135,13 @@
       <div
         v-if="lightboxOpen"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 md:p-8"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="project.title[locale]"
         @click="closeLightbox"
       >
         <button
+          ref="closeButton"
           class="absolute top-4 right-4 text-white/70 hover:text-white transition-colors duration-200 p-2"
           :aria-label="$t('projects_section.lightbox_close')"
           @click="closeLightbox"
@@ -163,7 +167,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, nextTick, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 defineProps({
@@ -175,19 +179,33 @@ defineProps({
 
 const { locale } = useI18n()
 const lightboxOpen = ref(false)
+const closeButton = ref(null)
+// Elemento que abrió el visor: recibe el foco de vuelta al cerrarlo
+let opener = null
 
-function openLightbox() {
+async function openLightbox() {
+    opener = document.activeElement
     lightboxOpen.value = true
     if (typeof document !== 'undefined') document.body.style.overflow = 'hidden'
+    await nextTick()
+    closeButton.value?.focus()
 }
 
 function closeLightbox() {
     lightboxOpen.value = false
     if (typeof document !== 'undefined') document.body.style.overflow = ''
+    opener?.focus()
+    opener = null
 }
 
 function onKeydown(e) {
+    if (!lightboxOpen.value) return
     if (e.key === 'Escape') closeLightbox()
+    // El botón de cerrar es lo único enfocable del visor: el foco no sale de él
+    if (e.key === 'Tab') {
+        e.preventDefault()
+        closeButton.value?.focus()
+    }
 }
 
 onMounted(() => window.addEventListener('keydown', onKeydown))

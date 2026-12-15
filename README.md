@@ -2,7 +2,7 @@
 
 ## About
 
-Personal portfolio built as a **Single-Page Application (SPA)** with Vue 3 and Vite, hosted statically on AWS. The compiled assets are served through CloudFront and stored in a private S3 bucket. Deployments are automated with GitHub Actions.
+Personal portfolio built with Vue 3 and Vite, **pre-rendered to static HTML** with vite-ssg (one page per language: English at `/`, Spanish at `/es`) and hosted on AWS. The pages are stored in a private S3 bucket and served through CloudFront. Deployments are automated with GitHub Actions.
 
 ## Infrastructure
 
@@ -11,7 +11,7 @@ The application runs on the following AWS services:
 | Service | Role |
 |---|---|
 | **Amazon Route 53** | DNS management. Points the custom domain to the CloudFront distribution via an `A` alias record. |
-| **Amazon CloudFront** | CDN. Caches and serves the static files from edge locations, enforcing HTTPS-only traffic. |
+| **Amazon CloudFront** | CDN. Caches and serves the static files from edge locations, enforcing HTTPS-only traffic. A CloudFront Function ([`infra/cloudfront/viewer-request.js`](infra/cloudfront/viewer-request.js)) serves each language from its HTML file and issues the 301 redirects to the canonical URLs. It is published manually, not by the pipeline. |
 | **AWS Certificate Manager (ACM)** | Provides the SSL/TLS certificate attached to CloudFront for HTTPS. Renewal is automatic. |
 | **Amazon S3** | Origin storage. Holds the compiled static assets in a private bucket. Public access is blocked — CloudFront reaches S3 through an Origin Access Control (OAC) policy. |
 
@@ -36,13 +36,14 @@ flowchart LR
 A GitHub Actions workflow runs on every push to `main` that changes files in `frontend/` or `.github/`. It does the following:
 
 1. **Checkout** — Clones the repository.
-2. **Setup Node.js 20** — Configures the runtime with npm cache from `package-lock.json`.
+2. **Setup Node.js 24** — Configures the runtime with npm cache from `package-lock.json`.
 3. **Install dependencies** — Runs `npm ci` for a clean, reproducible install.
-4. **Build** — Compiles the source into fingerprinted static assets (`npm run build`).
-5. **AWS authentication** — Loads IAM credentials from encrypted GitHub Secrets.
-6. **Sync assets to S3** — Uploads hashed files (JS, CSS, images) with a 1-year `immutable` cache header. Obsolete files are deleted with `--delete`.
-7. **Upload `index.html`** — Deployed separately with `no-cache` headers so browsers always fetch the latest version.
-8. **Invalidate CloudFront cache** — Issues a full invalidation (`/*`) so updated content is served from all edge locations.
+4. **Build** — Pre-renders each language to static HTML and compiles fingerprinted assets (`npm run build`).
+5. **Test** — `npm test` checks the CloudFront Function's rewrites and redirects, and that each built page has the right language, title, canonical URL and robots tag. Nothing is uploaded if it fails.
+6. **AWS authentication** — Assumes an IAM role through **OIDC**: GitHub exchanges a signed token for temporary credentials, so no long-lived AWS keys are stored.
+7. **Upload to S3** — Fingerprinted files in `assets/` (JS, CSS, fonts) get a 1-year `immutable` cache header. Files without a hash in their name (images, favicons, `robots.txt`, `sitemap.xml`) get a 1-hour cache, so a replaced image shows up quickly.
+8. **Upload the HTML** — Deployed separately with `no-cache` headers so browsers always fetch the latest version. Only then are obsolete assets deleted, so a visitor never gets an HTML page that points to deleted files.
+9. **Invalidate CloudFront cache** — Issues a full invalidation (`/*`) so updated content is served from all edge locations.
 
 
 ## License
