@@ -53,6 +53,12 @@ jobs:
         working-directory: frontend
         run: npm run build
 
+      # ── Paso 4b: Comprueba el build antes de subir nada ──
+      # CloudFront Function, idioma, canonical y robots de cada página (tests/site.test.js).
+      - name: Test build output
+        working-directory: frontend
+        run: npm test
+
       # ── Paso 5: Autenticación contra AWS vía OIDC ──
       # No usa credenciales de larga duración. GitHub intercambia su JWT
       # firmado por credenciales temporales de STS (válidas ~1h).
@@ -62,33 +68,25 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ secrets.AWS_REGION }}
 
-      # ── Paso 6: Sincroniza los assets estáticos con S3 ──
-      # Se usa --delete para eliminar archivos obsoletos del bucket.
-      # Los assets con hash (JS/CSS) se cachean por 1 año (immutable).
-      # Excluimos los index.html porque tienen su propia política de caché.
-      - name: Deploy static assets to S3
+      # ── Paso 6: Sube los assets con hash (JS, CSS, fuentes) con caché de 1 año ──
+      # Solo dist/assets/ lleva hash en el nombre: cada cambio crea un archivo nuevo,
+      # así que pueden cachearse como 'immutable'. Aún no se borra nada: el HTML
+      # publicado sigue apuntando a los assets anteriores hasta el paso 7.
+      - name: Upload hashed assets (immutable)
+        run: |
+          aws s3 sync frontend/dist/assets s3://${{ secrets.S3_BUCKET_NAME }}/assets \
+            --cache-control "public, max-age=31536000, immutable"
+
+      # ── Paso 6b: Sube el resto de estáticos (imágenes, favicons, robots.txt, sitemap.xml) ──
+      # No llevan hash: con caché corta, si se sustituye una imagen con el mismo
+      # nombre los navegadores la vuelven a pedir en como mucho una hora.
+      - name: Upload other static files (short cache)
         run: |
           aws s3 sync frontend/dist/ s3://${{ secrets.S3_BUCKET_NAME }} \
             --delete \
-            --cache-control "public, max-age=31536000, immutable" \
-            --exclude "index.html" \
-            --exclude "404.html" \
-            --exclude "en/index.html" \
-            --exclude "es/index.html" \
-            --exclude "robots.txt" \
-            --exclude "sitemap.xml"
-
-      # ── Paso 6b: Sube robots.txt y sitemap.xml con caché corta ──
-      # No llevan hash en el nombre: con 'immutable' los crawlers y proxies
-      # podrían seguir usando una versión obsoleta tras un cambio.
-      - name: Upload robots.txt and sitemap.xml with short cache
-        run: |
-          aws s3 cp frontend/dist/robots.txt s3://${{ secrets.S3_BUCKET_NAME }}/robots.txt \
             --cache-control "public, max-age=3600" \
-            --content-type "text/plain; charset=utf-8"
-          aws s3 cp frontend/dist/sitemap.xml s3://${{ secrets.S3_BUCKET_NAME }}/sitemap.xml \
-            --cache-control "public, max-age=3600" \
-            --content-type "application/xml; charset=utf-8"
+            --exclude "assets/*" \
+            --exclude "*.html"
 
       # ── Paso 7: Sube los HTML sin caché larga ──
       # Los index.html (uno por idioma) NUNCA deben cachearse para que los
@@ -100,6 +98,16 @@ jobs:
               --cache-control "no-cache, no-store, must-revalidate" \
               --content-type "text/html; charset=utf-8"
           done
+
+      # ── Paso 7b: Borra los assets que ya no usa ningún HTML ──
+      # Va después del paso 7: antes, el HTML publicado aún pedía los assets
+      # anteriores. Lo nuevo ya se subió en el paso 6, así que esto solo borra
+      # (mismo --cache-control por si tuviera que volver a subir algo).
+      - name: Remove obsolete hashed assets
+        run: |
+          aws s3 sync frontend/dist/assets s3://${{ secrets.S3_BUCKET_NAME }}/assets \
+            --delete \
+            --cache-control "public, max-age=31536000, immutable"
 
       # ── Paso 8: Invalida la caché de CloudFront ──
       # Fuerza a CloudFront a servir los nuevos archivos en todos los edge locations.

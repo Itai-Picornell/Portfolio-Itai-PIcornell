@@ -88,6 +88,8 @@ export default defineConfig({
             renameSync(join(outDir, '404', 'index.html'), join(outDir, '404.html'))
             rmSync(join(outDir, '404'), { recursive: true })
             copyFileSync(join(outDir, '404.html'), join(outDir, 'index.html'))
+            // Manifiesto interno del build: no debe publicarse (el deploy borra del bucket lo que no está en dist)
+            rmSync(join(outDir, '.vite'), { recursive: true, force: true })
         },
     },
     build: {
