@@ -32,9 +32,12 @@ El código de la app vive en `frontend/`.
 
 ## Tests
 
-- `cd frontend && npm run build && npm test`: comprueba la CloudFront Function y
-  el `lang`, título, canonical y robots de cada página del build
+- `cd frontend && npm run build && npm test`: comprueba la CloudFront Function,
+  el `lang`, los textos, título, canonical, robots y JSON-LD de cada página del
+  build, y que el sitemap tenga exactamente las páginas indexables
   (`frontend/tests/site.test.js`). El deploy los ejecuta antes de subir nada.
+- vue-i18n se crea una vez por app (`createAppI18n`): vite-ssg renderiza páginas
+  en paralelo y una instancia compartida podía mezclar idiomas entre páginas.
 
 ## Privacidad
 

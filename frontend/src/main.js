@@ -13,7 +13,7 @@
 import { ViteSSG } from 'vite-ssg'
 import App from './App.vue'
 import { routes, scrollBehavior } from './router'
-import { i18n, SUPPORTED_LOCALES } from './i18n'
+import { createAppI18n, SUPPORTED_LOCALES } from './i18n'
 
 // Fuentes servidas desde el propio dominio: Google Fonts recibiría la IP de cada visitante
 import '@fontsource-variable/inter'
@@ -31,7 +31,8 @@ export const createApp = ViteSSG(
     App,
     { routes, scrollBehavior },
     ({ app, router }) => {
-        // Registra vue-i18n
+        // Registra vue-i18n (una instancia por página renderizada)
+        const i18n = createAppI18n()
         app.use(i18n)
 
         // Sincroniza el locale de i18n con la meta de cada ruta

@@ -52,6 +52,32 @@ test('build: cada idioma tiene su lang, título, canonical e index', () => {
     }
 })
 
+test('build: los textos de cada página están en su idioma', () => {
+    // vite-ssg renderiza en paralelo: con un i18n compartido se colaban textos del otro idioma
+    const nav = (lang) => JSON.parse(read(`../src/i18n/${lang}.json`)).nav.projects
+    for (const [file, lang, other] of [['../dist/en/index.html', 'en', 'es'], ['../dist/es/index.html', 'es', 'en']]) {
+        const html = read(file)
+        assert.ok(html.includes(`>${nav(lang)}<`), `${file}: menú en ${lang}`)
+        assert.ok(!html.includes(`>${nav(other)}<`), `${file}: sin menú en ${other}`)
+    }
+})
+
+test('build: JSON-LD válido, con Person y ProfilePage enlazados', () => {
+    for (const file of ['../dist/en/index.html', '../dist/es/index.html']) {
+        const blocks = [...read(file).matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+            .map(([, json]) => JSON.parse(json))
+        const person = blocks.find((b) => b['@type'] === 'Person')
+        const profile = blocks.find((b) => b['@type'] === 'ProfilePage')
+        assert.ok(person && profile, `${file}: Person y ProfilePage`)
+        assert.equal(profile.mainEntity['@id'], person['@id'], `${file}: ProfilePage apunta a Person`)
+    }
+})
+
+test('sitemap: contiene exactamente las páginas indexables', () => {
+    const locs = [...read('../public/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc)
+    assert.deepEqual(locs.sort(), [`${SITE}/`, `${SITE}/es`])
+})
+
 test('build: la página 404 (index.html y 404.html) es noindex y no tiene canonical', () => {
     for (const file of ['../dist/index.html', '../dist/404.html']) {
         const html = read(file)
