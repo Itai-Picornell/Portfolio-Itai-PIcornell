@@ -15,9 +15,15 @@ import es from './es.json'
 export const SUPPORTED_LOCALES = ['en', 'es']
 export const DEFAULT_LOCALE = 'en'
 
-export const i18n = createI18n({
-    legacy: false,
-    locale: DEFAULT_LOCALE,
-    fallbackLocale: DEFAULT_LOCALE,
-    messages: { en, es },
-})
+/**
+ * Una instancia por app. vite-ssg renderiza varias páginas a la vez en el mismo
+ * proceso: con una instancia compartida, una página podía salir con textos del
+ * otro idioma (el de la página que se renderizaba al mismo tiempo).
+ */
+export const createAppI18n = () =>
+    createI18n({
+        legacy: false,
+        locale: DEFAULT_LOCALE,
+        fallbackLocale: DEFAULT_LOCALE,
+        messages: { en, es },
+    })

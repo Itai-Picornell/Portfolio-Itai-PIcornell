@@ -81,6 +81,19 @@ const buildHead = (locale) => {
             { rel: 'alternate', hreflang: 'es', href: HOME_URL.es },
             { rel: 'alternate', hreflang: 'x-default', href: HOME_URL.en },
         ],
+        // La portada es la página de perfil de la persona del JSON-LD de index.html
+        script: [{
+            key: 'profile-page',
+            type: 'application/ld+json',
+            innerHTML: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'ProfilePage',
+                url: canonical,
+                name: title,
+                inLanguage: locale,
+                mainEntity: { '@id': `${SITE_URL}/#person` },
+            }),
+        }],
     }
 }
 
