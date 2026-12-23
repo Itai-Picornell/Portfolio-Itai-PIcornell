@@ -5,38 +5,23 @@
 
   <!-- English, the default language -->
   <url>
-    <loc>https://portfolio.itaipicornell.com/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.itaipicornell.com/" />
+    <loc>https://portfolio.itaipicornell.com/en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.itaipicornell.com/en" />
     <xhtml:link rel="alternate" hreflang="es" href="https://portfolio.itaipicornell.com/es" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio.itaipicornell.com/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio.itaipicornell.com/en" />
     <image:image>
       <image:loc>https://portfolio.itaipicornell.com/Perfil.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://portfolio.itaipicornell.com/aws-solutions-architect-associate.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://portfolio.itaipicornell.com/comptia-security-plus.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://portfolio.itaipicornell.com/projects/FamilyHub.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://portfolio.itaipicornell.com/projects/Gienco_Web.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://portfolio.itaipicornell.com/projects/Diagrama_Portfolio.svg</image:loc>
     </image:image>
   </url>
 
   <!-- Spanish -->
   <url>
     <loc>https://portfolio.itaipicornell.com/es</loc>
-    <lastmod>2026-12-15</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.itaipicornell.com/" />
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.itaipicornell.com/en" />
     <xhtml:link rel="alternate" hreflang="es" href="https://portfolio.itaipicornell.com/es" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio.itaipicornell.com/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio.itaipicornell.com/en" />
   </url>
 
 </urlset>

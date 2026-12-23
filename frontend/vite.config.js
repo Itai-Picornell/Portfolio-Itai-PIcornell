@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync, renameSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 /**
@@ -51,19 +51,20 @@ export default defineConfig({
     resolve: {
         alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },
+    build: {
+        // Vite puts small files inside the code by default. As files, the browser security policy accepts them.
+        assetsInlineLimit: 0,
+    },
     ssgOptions: {
         script: 'async',
         formatting: 'minify',
         dirStyle: 'nested',
         // '/404' does not match any route, so it renders the error page
-        includedRoutes: () => ['/', '/es', '/404'],
-        // Moves the files to the places that CloudFront expects:
-        //   English    → en/index.html, sent for '/' by the CloudFront Function
-        //   Error page → 404.html, and index.html because the distribution uses it for errors
+        includedRoutes: () => ['/en', '/es', '/404'],
+        // Moves the error page to the places that CloudFront expects:
+        // 404.html, and index.html because the distribution uses it for errors
         onFinished() {
             const outDir = fileURLToPath(new URL('./dist', import.meta.url))
-            mkdirSync(join(outDir, 'en'), { recursive: true })
-            renameSync(join(outDir, 'index.html'), join(outDir, 'en', 'index.html'))
             renameSync(join(outDir, '404', 'index.html'), join(outDir, '404.html'))
             rmSync(join(outDir, '404'), { recursive: true })
             copyFileSync(join(outDir, '404.html'), join(outDir, 'index.html'))

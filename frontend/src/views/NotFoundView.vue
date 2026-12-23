@@ -8,7 +8,7 @@
       <span lang="es" class="block mt-1">La página que buscas no existe o se ha movido.</span>
     </p>
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-      <RouterLink to="/" class="btn-primary">Go to the portfolio</RouterLink>
+      <RouterLink to="/en" class="btn-primary">Go to the portfolio</RouterLink>
       <RouterLink to="/es" class="btn-secondary" lang="es">Ver el portfolio en español</RouterLink>
     </div>
   </main>

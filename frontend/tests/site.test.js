@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs'
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const SITE = 'https://portfolio.itaipicornell.com'
 const PAGES = [
-    { file: '../dist/en/index.html', lang: 'en', other: 'es', url: `${SITE}/` },
+    { file: '../dist/en/index.html', lang: 'en', other: 'es', url: `${SITE}/en` },
     { file: '../dist/es/index.html', lang: 'es', other: 'en', url: `${SITE}/es` },
 ]
 const texts = (lang) => JSON.parse(read(`../src/i18n/${lang}.json`))
@@ -21,23 +21,25 @@ const handler = new Function(`${read('../../infra/cloudfront/viewer-request.js')
 const run = (uri, querystring = {}) => handler({ request: { uri, querystring } })
 
 test('CloudFront Function: serves each language from its HTML file', () => {
-    assert.equal(run('/').uri, '/en/index.html')
+    assert.equal(run('/en').uri, '/en/index.html')
     assert.equal(run('/es').uri, '/es/index.html')
     assert.equal(run('/Perfil.jpg').uri, '/Perfil.jpg')
     assert.equal(run('/missing').uri, '/missing/index.html')
 })
 
 test('CloudFront Function: 301 to the canonical address, keeping the query', () => {
-    for (const uri of ['/en', '/en/', '/en/index.html', '/index.html']) {
-        const res = run(uri)
-        assert.equal(res.statusCode, 301, uri)
-        assert.equal(res.headers.location.value, `${SITE}/`, uri)
+    const redirects = { en: ['/', '/index.html', '/en/', '/en/index.html'], es: ['/es/', '/es/index.html'] }
+    for (const [lang, uris] of Object.entries(redirects)) {
+        for (const uri of uris) {
+            const res = run(uri)
+            assert.equal(res.statusCode, 301, uri)
+            assert.equal(res.headers.location.value, `${SITE}/${lang}`, uri)
+        }
+        // The target is a page, so there are no chains or loops
+        assert.equal(run(`/${lang}`).statusCode, undefined, lang)
     }
-    for (const uri of ['/es/', '/es/index.html']) {
-        assert.equal(run(uri).headers.location.value, `${SITE}/es`, uri)
-    }
-    const utm = run('/en', { utm_source: { value: 'linkedin' }, ref: { value: '' } })
-    assert.equal(utm.headers.location.value, `${SITE}/?utm_source=linkedin&ref`)
+    const utm = run('/', { utm_source: { value: 'linkedin' }, ref: { value: '' } })
+    assert.equal(utm.headers.location.value, `${SITE}/en?utm_source=linkedin&ref`)
 })
 
 test('build: each page has its language, title and canonical, and can be indexed', () => {

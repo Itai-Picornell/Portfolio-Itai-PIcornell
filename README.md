@@ -11,7 +11,7 @@ The application runs on the following AWS services:
 | Service | Role |
 |---|---|
 | **Amazon Route 53** | DNS management. Points the custom domain to the CloudFront distribution via an `A` alias record. |
-| **Amazon CloudFront** | CDN. Caches and serves the static files from edge locations, enforcing HTTPS-only traffic. A CloudFront Function ([`infra/cloudfront/viewer-request.js`](infra/cloudfront/viewer-request.js)) serves each language from its HTML file and issues the 301 redirects to the canonical URLs. It is published manually, not by the pipeline. |
+| **Amazon CloudFront** | CDN. Caches and serves the static files from edge locations, enforcing HTTPS-only traffic. A CloudFront Function ([`infra/cloudfront/viewer-request.js`](infra/cloudfront/viewer-request.js)) serves each language from its HTML file (`/en` and `/es`), sends the root to `/en`, and redirects any other form of those addresses with one 301. It is published manually, not by the pipeline. |
 | **AWS Certificate Manager (ACM)** | Provides the SSL/TLS certificate attached to CloudFront for HTTPS. Renewal is automatic. |
 | **Amazon S3** | Origin storage. Holds the compiled static assets in a private bucket. Public access is blocked — CloudFront reaches S3 through an Origin Access Control (OAC) policy. |
 
@@ -50,7 +50,7 @@ A GitHub Actions workflow runs on every push to `main` that changes files in `fr
 4. **Build** — Pre-renders each language to static HTML and compiles fingerprinted assets (`npm run build`).
 5. **Test** — `npm test` checks the CloudFront Function's rewrites and redirects, and that each built page has the right language, title, canonical URL and robots tag. Nothing is uploaded if it fails.
 6. **AWS authentication** — Assumes an IAM role through **OIDC**: GitHub exchanges a signed token for temporary credentials, so no long-lived AWS keys are stored.
-7. **Upload to S3** — Fingerprinted files in `assets/` (JS, CSS, fonts) get a 1-year `immutable` cache header. Files without a hash in their name (images, favicons, `robots.txt`, `sitemap.xml`) get a 1-hour cache, so a replaced image shows up quickly.
+7. **Upload to S3** — Fingerprinted files in `assets/` (JS, CSS, fonts, images) get a 1-year `immutable` cache header. Files without a hash in their name (the photo, favicons, `robots.txt`, `sitemap.xml`) get a 1-hour cache, so a change shows up quickly.
 8. **Upload the HTML** — Deployed separately with `no-cache` headers so browsers always fetch the latest version. Only then are obsolete assets deleted, so a visitor never gets an HTML page that points to deleted files.
 9. **Invalidate CloudFront cache** — Issues a full invalidation (`/*`) so updated content is served from all edge locations.
 

@@ -5,7 +5,7 @@
     :aria-label="$t('language_switcher.aria')"
   >
     <RouterLink
-      to="/"
+      to="/en"
       :class="[
         'px-2.5 py-1 text-xs font-semibold transition-colors duration-200',
         currentLocale === 'en'

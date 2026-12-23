@@ -21,7 +21,7 @@ import { profile, SITE_URL } from '@/data/profile.js'
 import { buildStructuredData } from '@/data/structuredData.js'
 
 // One address per language. English is also the default for any other language.
-const HOME_URL = { en: `${SITE_URL}/`, es: `${SITE_URL}/es` }
+const HOME_URL = { en: `${SITE_URL}/en`, es: `${SITE_URL}/es` }
 
 const route = useRoute()
 const { getLocaleMessage } = useI18n()

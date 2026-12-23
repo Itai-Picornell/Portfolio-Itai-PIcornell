@@ -2,10 +2,10 @@ const HomeView = () => import('@/views/HomeView.vue')
 const NotFoundView = () => import('@/views/NotFoundView.vue')
 
 export const routes = [
-    { path: '/', name: 'home-en', component: HomeView, meta: { locale: 'en' } },
+    // Only for the development server. On the site, CloudFront answers / with a 301 to /en.
+    { path: '/', redirect: '/en' },
+    { path: '/en', name: 'home-en', component: HomeView, meta: { locale: 'en' } },
     { path: '/es', name: 'home-es', component: HomeView, meta: { locale: 'es' } },
-    // Only for links inside the app. From outside, CloudFront answers /en with a 301 to /.
-    { path: '/en', redirect: '/' },
     { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView, meta: { locale: 'en' } },
 ]
 

@@ -19,7 +19,7 @@
         :aria-label="$t('nav.aria_home')"
       >
         <img
-          src="/profile-96.webp"
+          src="@/assets/images/profile-96.webp"
           alt=""
           width="32"
           height="32"
