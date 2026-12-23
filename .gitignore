@@ -70,3 +70,10 @@ coverage/
 *.swp
 *.swo
 *~
+
+# Terraform: the state and the plans can contain private data
+.terraform/
+*.tfstate*
+*.tfplan
+*.tfvars
+crash.log
