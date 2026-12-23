@@ -33,6 +33,15 @@ flowchart LR
 
 ## CI/CD Pipeline
 
+### Pull request checks
+
+Every pull request runs [`checks.yml`](.github/workflows/checks.yml), which has no access to AWS:
+
+- **Site** — installs the packages without running their scripts, looks for known vulnerabilities (`npm audit`), builds the site and runs the tests.
+- **Security scan** — Checkov looks for insecure settings and gitleaks looks for secrets in the whole history.
+
+### Deployment
+
 A GitHub Actions workflow runs on every push to `main` that changes files in `frontend/` or `.github/`. It does the following:
 
 1. **Checkout** — Clones the repository.
@@ -45,6 +54,17 @@ A GitHub Actions workflow runs on every push to `main` that changes files in `fr
 8. **Upload the HTML** — Deployed separately with `no-cache` headers so browsers always fetch the latest version. Only then are obsolete assets deleted, so a visitor never gets an HTML page that points to deleted files.
 9. **Invalidate CloudFront cache** — Issues a full invalidation (`/*`) so updated content is served from all edge locations.
 
+## Run it locally
+
+It needs Node.js 24.15 or newer.
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+`npm run seo:serve` builds the site and serves it with the same redirects as CloudFront, so a local check sees the same as a search engine.
 
 ## License
 
