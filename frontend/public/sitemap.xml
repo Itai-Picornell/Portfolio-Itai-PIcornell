@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
-  <!-- Inglés: página principal (x-default) -->
+  <!-- English, the default language -->
   <url>
     <loc>https://portfolio.itaipicornell.com/</loc>
     <lastmod>2026-12-15</lastmod>
@@ -30,7 +30,7 @@
     </image:image>
   </url>
 
-  <!-- Español -->
+  <!-- Spanish -->
   <url>
     <loc>https://portfolio.itaipicornell.com/es</loc>
     <lastmod>2026-12-15</lastmod>

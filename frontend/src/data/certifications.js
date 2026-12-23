@@ -1,10 +1,4 @@
-/**
- * Datos de certificaciones profesionales (de la más reciente a la más antigua).
- * Usados en el componente CertificationsSection.vue.
- *
- * Si una certificación aún no tiene enlace público de verificación, deja
- * 'verificationUrl' vacío: la tarjeta se muestra sin el pie de verificación.
- */
+// Newest first. Without 'verificationUrl' the card has no verification link.
 export const certifications = [
     {
         id: 2,

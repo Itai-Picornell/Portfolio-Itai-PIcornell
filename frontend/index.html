@@ -5,108 +5,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!--
-        Title y meta tags (description, og, twitter, canonical, hreflang) son
-        inyectados dinámicamente por @unhead/vue en cada ruta pre-renderizada.
-        Los valores que aparecen aquí actúan como fallback antes de la hidratación.
-    -->
-    <title>Itai Picornell — Cloud & Cybersecurity Portfolio</title>
-    <meta name="description"
-        content="Portfolio of Itai Picornell. Cloud architecture and cybersecurity projects. AWS Certified Solutions Architect – Associate and CompTIA Security+." />
-    <meta name="keywords" content="Itai Picornell, Cloud Architecture, Cybersecurity, AWS, AWS Certified Solutions Architect Associate, CompTIA Security+, Cloud Security, Serverless, Portfolio" />
+    <title>Itai Picornell</title>
     <meta name="author" content="Itai Picornell" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
 
-    <!-- Google pide /favicon.ico por defecto; el PNG de 96px (múltiplo de 48) es el que usa en los resultados -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <!--
-        Structured data: Person.
-        Idéntica en todas las rutas; describe a la persona, no a la página.
-        sameAs refuerza la entidad "Itai Picornell" enlazando perfiles externos.
-    -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": "https://portfolio.itaipicornell.com/#person",
-      "name": "Itai Picornell",
-      "url": "https://portfolio.itaipicornell.com/",
-      "image": "https://portfolio.itaipicornell.com/Perfil.jpg",
-      "jobTitle": "Cloud & Cybersecurity Enthusiast",
-      "description": "Passionate about cloud architecture and cybersecurity. AWS Certified Solutions Architect – Associate and CompTIA Security+, in the final year of a BSc (Hons) in Cyber Security at York St John University.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Palma",
-        "addressRegion": "Illes Balears",
-        "addressCountry": "ES"
-      },
-      "alumniOf": [
-        {
-          "@type": "CollegeOrUniversity",
-          "name": "York St John University"
-        },
-        {
-          "@type": "EducationalOrganization",
-          "name": "FP Sant Josep Obrer"
-        }
-      ],
-      "hasCredential": [
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "AWS Certified Solutions Architect – Associate",
-          "credentialCategory": "certification",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "Amazon Web Services"
-          },
-          "url": "https://www.credly.com/badges/b6b82751-6d77-4b20-9621-8231f39b6b89"
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "CompTIA Security+",
-          "credentialCategory": "certification",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "CompTIA"
-          },
-          "url": "https://www.credly.com/badges/a1679f79-d6b5-4acc-b91c-5844e299497b"
-        }
-      ],
-      "knowsAbout": [
-        "Cloud Architecture",
-        "Cybersecurity",
-        "Amazon Web Services",
-        "AWS Well-Architected Framework",
-        "Serverless",
-        "Cloud Security",
-        "Infrastructure as Code",
-        "Networking"
-      ],
-      "sameAs": [
-        "https://www.linkedin.com/in/itaipicornell",
-        "https://github.com/Itai-Picornell",
-        "https://www.credly.com/badges/a1679f79-d6b5-4acc-b91c-5844e299497b"
-      ]
-    }
-    </script>
-
-    <!-- Structured data: WebSite -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Itai Picornell — Portfolio",
-      "url": "https://portfolio.itaipicornell.com/",
-      "author": {
-        "@type": "Person",
-        "name": "Itai Picornell"
-      },
-      "inLanguage": ["en", "es"]
-    }
-    </script>
 </head>
 
 <body class="overflow-x-hidden">

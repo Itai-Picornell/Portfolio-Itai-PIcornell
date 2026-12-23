@@ -11,8 +11,9 @@
     "certifications": "Certifications",
     "contact": "Contact",
     "aria_main": "Main navigation",
-    "aria_home": "Go to home",
-    "aria_open_menu": "Open menu"
+    "aria_home": "Itai Picornell, go to home",
+    "aria_open_menu": "Open menu",
+    "skip": "Skip to content"
   },
   "language_switcher": {
     "aria": "Switch language",
@@ -51,7 +52,7 @@
     "verification_code": "Verification code",
     "view_credential": "View credential",
     "aria_badge": "Badge of {name}",
-    "aria_verify": "Verify credential: {name}",
+    "aria_verify": "View credential: {name}",
     "aria_section": "Certifications"
   },
   "footer": {

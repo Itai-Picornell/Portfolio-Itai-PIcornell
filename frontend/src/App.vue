@@ -1,10 +1,17 @@
 <template>
-  <!-- Componente raíz de la aplicación -->
   <div id="app-wrapper" class="min-h-screen bg-dark-900">
-    <!-- Navbar fija en la parte superior -->
+    <!-- First stop with the keyboard: jumps over the menu -->
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2
+             focus:rounded-lg focus:bg-gray-900 focus:text-white focus:text-sm focus:font-medium"
+      @click.prevent="skipToContent"
+    >
+      {{ $t('nav.skip') }}
+    </a>
+
     <Navbar />
 
-    <!-- Vista principal renderizada por el router -->
     <div class="min-h-[min(85vh,60rem)] flex flex-col justify-center">
       <router-view v-slot="{ Component }">
         <transition name="page" mode="out-in">
@@ -13,22 +20,25 @@
       </router-view>
     </div>
 
-    <!-- Footer global -->
     <Footer />
   </div>
 </template>
 
 <script setup>
-/**
- * App.vue — Componente raíz de la aplicación.
- * Contiene el layout principal: Navbar + RouterView + Footer.
- */
+import { useHead } from '@unhead/vue'
+import interFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import Navbar from '@/components/Navbar.vue'
 import Footer from '@/components/Footer.vue'
+
+// The browser asks for the font at once, without waiting for the CSS
+useHead({
+    link: [{ rel: 'preload', href: interFont, as: 'font', type: 'font/woff2', crossorigin: '' }],
+})
+
+const skipToContent = () => document.getElementById('main')?.focus()
 </script>
 
 <style>
-/* Transición suave entre páginas del router */
 .page-enter-active,
 .page-leave-active {
   transition: opacity 1s ease, transform 1s ease;

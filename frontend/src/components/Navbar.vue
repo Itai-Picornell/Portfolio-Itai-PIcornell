@@ -1,8 +1,4 @@
 <template>
-  <!--
-    Navbar fija en la parte superior.
-    Cambia de transparente a sólida cuando el usuario hace scroll.
-  -->
   <header
     ref="headerRef"
     :class="[
@@ -11,13 +7,11 @@
         ? 'glass shadow-sm shadow-black/5'
         : 'bg-transparent',
     ]"
-    role="banner"
   >
     <nav
       class="section-container flex items-center justify-between h-16 sm:h-18"
       :aria-label="$t('nav.aria_main')"
     >
-      <!-- Logo / nombre -->
       <a
         href="#hero"
         class="flex items-center gap-2 group"
@@ -25,8 +19,10 @@
         :aria-label="$t('nav.aria_home')"
       >
         <img
-          src="/Perfil.jpg"
-          alt="Itai Picornell"
+          src="/profile-96.webp"
+          alt=""
+          width="32"
+          height="32"
           class="w-8 h-8 rounded-lg object-cover group-hover:scale-110 transition-transform duration-300"
         />
         <span class="font-bold text-gray-900 text-lg">
@@ -34,7 +30,7 @@
         </span>
       </a>
 
-      <!-- Links de navegación — escritorio -->
+      <!-- Desktop links -->
       <ul class="hidden md:flex items-center gap-1" role="list">
         <li v-for="link in navLinks" :key="link.id">
           <a
@@ -52,23 +48,19 @@
         </li>
       </ul>
 
-      <!-- Selector de idioma + CTA — escritorio -->
+      <!-- Desktop language switcher and contact -->
       <div class="hidden md:flex items-center gap-3">
         <LanguageSwitcher />
         <a
-          href="mailto:itaipicornell@gmail.com"
+          :href="profile.email"
           class="btn-primary text-sm py-2 px-4"
         >
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-            />
-          </svg>
+          <AppIcon name="mail" class="w-4 h-4" />
           {{ $t('nav.contact') }}
         </a>
       </div>
 
-      <!-- Botón hamburguesa — móvil -->
+      <!-- Mobile menu button -->
       <div class="md:hidden flex items-center gap-2">
         <LanguageSwitcher />
         <button
@@ -87,7 +79,7 @@
       </div>
     </nav>
 
-    <!-- Menú móvil desplegable -->
+    <!-- Mobile menu -->
     <transition name="mobile-menu">
       <div
         v-if="isMobileMenuOpen"
@@ -111,7 +103,7 @@
           </li>
           <li class="pt-2 border-t border-gray-200">
             <a
-              href="mailto:itaipicornell@gmail.com"
+              :href="profile.email"
               class="block px-4 py-3 text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors duration-200"
             >
               {{ $t('nav.contact') }}
@@ -125,13 +117,13 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import AppIcon from '@/components/AppIcon.vue'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
+import { profile } from '@/data/profile.js'
 
 const headerRef = ref(null)
 
-/**
- * Links de navegación. 'labelKey' apunta a una clave de los archivos i18n.
- */
+// Sections of the page, in order. 'labelKey' is a key of the i18n files.
 const navLinks = [
     { id: 'hero',           labelKey: 'nav.home'           },
     { id: 'experience',     labelKey: 'nav.experience'     },
@@ -167,8 +159,7 @@ const handleScroll = () => {
 }
 
 const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId)
-    if (element) element.scrollIntoView({ behavior: 'smooth' })
+    document.getElementById(sectionId)?.scrollIntoView()
 }
 
 const toggleMobileMenu = () => {
