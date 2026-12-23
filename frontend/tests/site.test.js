@@ -74,6 +74,17 @@ test('build: the structured data links the page to the person', () => {
     }
 })
 
+test('build: no inline code, because the Content-Security-Policy header blocks it', () => {
+    for (const file of [...PAGES.map((page) => page.file), '../dist/404.html']) {
+        const html = read(file)
+        assert.doesNotMatch(html, /<[^>]+\sstyle=/, `${file}: style attribute`)
+        assert.doesNotMatch(html, /<style/, `${file}: style tag`)
+        for (const [tag] of html.matchAll(/<script[^>]*>/g)) {
+            assert.match(tag, / src=|application\/ld\+json/, `${file}: ${tag}`)
+        }
+    }
+})
+
 test('sitemap: has exactly the pages that can be indexed', () => {
     const locs = [...read('../public/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc)
     assert.deepEqual(locs.sort(), PAGES.map(({ url }) => url))

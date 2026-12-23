@@ -15,6 +15,10 @@ The application runs on the following AWS services:
 | **AWS Certificate Manager (ACM)** | Provides the SSL/TLS certificate attached to CloudFront for HTTPS. Renewal is automatic. |
 | **Amazon S3** | Origin storage. Holds the compiled static assets in a private bucket. Public access is blocked — CloudFront reaches S3 through an Origin Access Control (OAC) policy. |
 
+### Infrastructure as code
+
+The [`infra/`](infra) folder describes the AWS account of the site with Terraform: the private bucket, the CloudFront distribution with its firewall and security headers, the DNS zone of its subdomain, the certificate and the role that GitHub uses to publish. The site is moving to that account step by step, with no downtime.
+
 ### Architecture Diagram
 
 ```mermaid
@@ -38,6 +42,7 @@ flowchart LR
 Every pull request runs [`checks.yml`](.github/workflows/checks.yml), which has no access to AWS:
 
 - **Site** — installs the packages without running their scripts, looks for known vulnerabilities (`npm audit`), builds the site and runs the tests.
+- **Infrastructure** — checks the format of the Terraform code and validates it.
 - **Security scan** — Checkov looks for insecure settings and gitleaks looks for secrets in the whole history.
 
 ### Deployment

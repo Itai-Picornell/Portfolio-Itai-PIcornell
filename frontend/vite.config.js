@@ -4,9 +4,15 @@ import { fileURLToPath, URL } from 'node:url'
 import { copyFileSync, existsSync, readFileSync, renameSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
+// The functions have no `export`, because CloudFront does not accept it
+const loadFunction = (name) => {
+    const source = readFileSync(fileURLToPath(new URL(`../infra/cloudfront/${name}.js`, import.meta.url)), 'utf8')
+    return new Function(`${source}; return handler`)()
+}
+
 /**
- * Makes `vite preview` answer like CloudFront: it runs the same function
- * (infra/cloudfront/viewer-request.js) and sends 404.html for missing pages.
+ * Makes `vite preview` answer like CloudFront: it runs the same functions
+ * (infra/cloudfront) and sends 404.html for missing pages.
  * This way a local check sees the same as Google.
  */
 function cloudfrontFunctionPreview() {
@@ -14,11 +20,8 @@ function cloudfrontFunctionPreview() {
         name: 'cloudfront-function-preview',
         configurePreviewServer(server) {
             const outDir = resolve(server.config.root, server.config.build.outDir)
-            const source = readFileSync(
-                fileURLToPath(new URL('../infra/cloudfront/viewer-request.js', import.meta.url)),
-                'utf8',
-            )
-            const handler = new Function(`${source}; return handler`)()
+            const viewerRequest = loadFunction('viewer-request')
+            const { headers } = loadFunction('viewer-response')({ response: { headers: {} } })
 
             server.middlewares.use((req, res, next) => {
                 const [uri, query = ''] = req.url.split('?')
@@ -27,7 +30,7 @@ function cloudfrontFunctionPreview() {
                     const [key, ...value] = pair.split('=')
                     querystring[key] = { value: value.join('=') }
                 }
-                const result = handler({ request: { uri, querystring } })
+                const result = viewerRequest({ request: { uri, querystring } })
                 if (result.statusCode) {
                     // The function redirects to the public address. Here only the path is useful.
                     res.statusCode = result.statusCode
@@ -39,6 +42,7 @@ function cloudfrontFunctionPreview() {
                     res.setHeader('Content-Type', 'text/html; charset=utf-8')
                     return res.end(readFileSync(join(outDir, '404.html')))
                 }
+                for (const [name, { value }] of Object.entries(headers)) res.setHeader(name, value)
                 req.url = result.uri + (query ? `?${query}` : '')
                 next()
             })
