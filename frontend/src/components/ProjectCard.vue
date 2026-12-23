@@ -3,10 +3,8 @@
     class="card group flex flex-col overflow-hidden h-full"
     :aria-label="$t('projects_section.aria_card', { title: project.title[locale] })"
   >
-    <!-- Imagen del diagrama -->
     <div
-      class="relative overflow-hidden bg-white cursor-zoom-in"
-      style="height: 420px;"
+      class="relative h-[420px] overflow-hidden bg-white cursor-zoom-in"
       @click="openLightbox"
     >
       <img
@@ -18,7 +16,7 @@
         loading="lazy"
       />
 
-      <!-- Overlay hover -->
+      <!-- Buttons shown on hover and with the keyboard -->
       <div
         class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100
                transition-opacity duration-300 flex items-center justify-center gap-4"
@@ -28,11 +26,7 @@
           :aria-label="$t('projects_section.aria_expand', { title: project.title[locale] })"
           @click.stop="openLightbox"
         >
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5"
-            />
-          </svg>
+          <AppIcon name="expand" class="w-5 h-5" />
         </button>
 
         <a
@@ -44,9 +38,7 @@
           :aria-label="$t('projects_section.aria_github', { title: project.title[locale] })"
           @click.stop
         >
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-          </svg>
+          <AppIcon name="github" class="w-5 h-5" />
         </a>
 
         <a
@@ -58,15 +50,10 @@
           :aria-label="$t('projects_section.aria_live', { title: project.title[locale] })"
           @click.stop
         >
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-            />
-          </svg>
+          <AppIcon name="external" class="w-5 h-5" />
         </a>
       </div>
 
-      <!-- Hint -->
       <div class="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
         <span class="text-xs text-white/70 bg-black/40 rounded px-2 py-0.5">
           {{ $t('projects_section.click_expand') }}
@@ -74,7 +61,6 @@
       </div>
     </div>
 
-    <!-- Contenido -->
     <div class="flex flex-col flex-1 p-6">
       <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-gray-500 transition-colors duration-200">
         {{ project.title[locale] }}
@@ -94,7 +80,7 @@
         </span>
       </div>
 
-      <!-- Links móvil -->
+      <!-- Touch screens have no hover, so the links are here too -->
       <div
         v-if="project.githubUrl || project.liveUrl"
         class="flex gap-3 mt-4 pt-4 border-t border-gray-100 md:hidden"
@@ -106,9 +92,7 @@
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors duration-200"
         >
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-          </svg>
+          <AppIcon name="github" class="w-4 h-4" />
           {{ $t('projects_section.btn_code') }}
         </a>
         <a
@@ -118,18 +102,14 @@
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors duration-200"
         >
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-            />
-          </svg>
+          <AppIcon name="external" class="w-4 h-4" />
           {{ $t('projects_section.btn_view') }}
         </a>
       </div>
     </div>
   </article>
 
-  <!-- Lightbox -->
+  <!-- Full-size diagram -->
   <Teleport to="body">
     <Transition name="lightbox">
       <div
@@ -146,9 +126,7 @@
           :aria-label="$t('projects_section.lightbox_close')"
           @click="closeLightbox"
         >
-          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <AppIcon name="close" class="w-8 h-8" />
         </button>
 
         <div class="max-w-7xl w-full max-h-full flex flex-col items-center gap-4" @click.stop>
@@ -169,6 +147,7 @@
 <script setup>
 import { ref, nextTick, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import AppIcon from '@/components/AppIcon.vue'
 
 defineProps({
     project: {
@@ -180,20 +159,20 @@ defineProps({
 const { locale } = useI18n()
 const lightboxOpen = ref(false)
 const closeButton = ref(null)
-// Elemento que abrió el visor: recibe el foco de vuelta al cerrarlo
+// The element that opened the dialog gets the focus back when it closes
 let opener = null
 
 async function openLightbox() {
     opener = document.activeElement
     lightboxOpen.value = true
-    if (typeof document !== 'undefined') document.body.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
     await nextTick()
     closeButton.value?.focus()
 }
 
 function closeLightbox() {
     lightboxOpen.value = false
-    if (typeof document !== 'undefined') document.body.style.overflow = ''
+    document.body.style.overflow = ''
     opener?.focus()
     opener = null
 }
@@ -201,7 +180,7 @@ function closeLightbox() {
 function onKeydown(e) {
     if (!lightboxOpen.value) return
     if (e.key === 'Escape') closeLightbox()
-    // El botón de cerrar es lo único enfocable del visor: el foco no sale de él
+    // The close button is the only control in the dialog, so the focus stays on it
     if (e.key === 'Tab') {
         e.preventDefault()
         closeButton.value?.focus()
@@ -211,7 +190,7 @@ function onKeydown(e) {
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onUnmounted(() => {
     window.removeEventListener('keydown', onKeydown)
-    if (typeof document !== 'undefined') document.body.style.overflow = ''
+    document.body.style.overflow = ''
 })
 </script>
 

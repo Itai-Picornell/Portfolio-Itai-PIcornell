@@ -1,15 +1,13 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync, renameSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 /**
- * Ejecuta en `vite preview` la misma CloudFront Function que producción
- * (infra/cloudfront/viewer-request.js): redirects 301 y reescrituras de
- * / → /en/index.html, y devuelve 404 + 404.html para lo que no existe, igual
- * que la página de error de CloudFront. Así las auditorías SEO locales ven lo
- * mismo que Googlebot.
+ * Makes `vite preview` answer like CloudFront: it runs the same function
+ * (infra/cloudfront/viewer-request.js) and sends 404.html for missing pages.
+ * This way a local check sees the same as Google.
  */
 function cloudfrontFunctionPreview() {
     return {
@@ -31,7 +29,7 @@ function cloudfrontFunctionPreview() {
                 }
                 const result = handler({ request: { uri, querystring } })
                 if (result.statusCode) {
-                    // La función redirige a la URL absoluta de producción; en local, a la ruta
+                    // The function redirects to the public address. Here only the path is useful.
                     res.statusCode = result.statusCode
                     res.setHeader('Location', result.headers.location.value.replace(/^https?:\/\/[^/]+/, ''))
                     return res.end()
@@ -48,53 +46,30 @@ function cloudfrontFunctionPreview() {
     }
 }
 
-/**
- * Configuración principal de Vite + vite-ssg.
- *
- * vite-ssg pre-renderiza explícitamente las rutas listadas en `includedRoutes`,
- * generando un HTML completo para cada idioma (inglés en '/') más la página 404.
- */
 export default defineConfig({
-    plugins: [
-        // Plugin oficial de Vue para Vite (soporte de SFC .vue)
-        vue(),
-        cloudfrontFunctionPreview(),
-    ],
+    plugins: [vue(), cloudfrontFunctionPreview()],
     resolve: {
-        alias: {
-            // Alias '@' apunta a la carpeta src/ para imports más limpios
-            '@': fileURLToPath(new URL('./src', import.meta.url)),
-        },
+        alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },
-    // Opciones de SSG: rutas a prerenderizar en build time
+    build: {
+        // Vite puts small files inside the code by default. As files, the browser security policy accepts them.
+        assetsInlineLimit: 0,
+    },
     ssgOptions: {
         script: 'async',
         formatting: 'minify',
-        // 'nested' genera dist/es/index.html (en lugar de es.html).
         dirStyle: 'nested',
-        // Cada ruta genera su propio HTML completo con sus meta tags.
-        // '/404' cae en la ruta catch-all y genera la página de error.
-        includedRoutes() {
-            return ['/', '/es', '/404']
-        },
-        // Reorganiza la salida para S3 + CloudFront:
-        //   - Inglés ('/')  → en/index.html. La CloudFront Function lo sirve en '/'.
-        //   - Página 404    → 404.html e index.html (documento de error de la
-        //                     distribución: 403/404 → /index.html con estado 404).
+        // '/404' does not match any route, so it renders the error page
+        includedRoutes: () => ['/en', '/es', '/404'],
+        // Moves the error page to the places that CloudFront expects:
+        // 404.html, and index.html because the distribution uses it for errors
         onFinished() {
             const outDir = fileURLToPath(new URL('./dist', import.meta.url))
-            mkdirSync(join(outDir, 'en'), { recursive: true })
-            renameSync(join(outDir, 'index.html'), join(outDir, 'en', 'index.html'))
             renameSync(join(outDir, '404', 'index.html'), join(outDir, '404.html'))
             rmSync(join(outDir, '404'), { recursive: true })
             copyFileSync(join(outDir, '404.html'), join(outDir, 'index.html'))
-            // Manifiesto interno del build: no debe publicarse (el deploy borra del bucket lo que no está en dist)
+            // Internal file of the build that should not be public
             rmSync(join(outDir, '.vite'), { recursive: true, force: true })
         },
-    },
-    build: {
-        outDir: 'dist',
-        sourcemap: false,
-        chunkSizeWarningLimit: 1000,
     },
 })

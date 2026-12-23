@@ -11,8 +11,9 @@
     "certifications": "Certificaciones",
     "contact": "Contacto",
     "aria_main": "Navegación principal",
-    "aria_home": "Ir al inicio",
-    "aria_open_menu": "Abrir menú"
+    "aria_home": "Itai Picornell, ir al inicio",
+    "aria_open_menu": "Abrir menú",
+    "skip": "Saltar al contenido"
   },
   "language_switcher": {
     "aria": "Cambiar idioma",
@@ -33,7 +34,7 @@
   },
   "projects_section": {
     "section_title": "Proyectos",
-    "click_expand": "Haz click para ampliar",
+    "click_expand": "Haz clic para ampliar",
     "btn_code": "Código",
     "btn_view": "Ver proyecto",
     "diagram_alt": "Diagrama de arquitectura de {title}",
@@ -51,7 +52,7 @@
     "verification_code": "Código de verificación",
     "view_credential": "Ver credencial",
     "aria_badge": "Insignia de {name}",
-    "aria_verify": "Verificar credencial: {name}",
+    "aria_verify": "Ver credencial: {name}",
     "aria_section": "Certificaciones"
   },
   "footer": {

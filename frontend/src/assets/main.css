@@ -1,15 +1,24 @@
-/* ============================================================
-   Estilos globales del portfolio — Tailwind CSS y utilidades
-   ============================================================ */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ── Estilos base ── */
 @layer base {
     html {
         scroll-behavior: smooth;
+    }
+
+    /* Visitors who ask their system for less motion get a still page */
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        ::before,
+        ::after {
+            animation: none !important;
+            transition: none !important;
+        }
     }
 
     body {
@@ -38,7 +47,6 @@
     }
 }
 
-/* ── Componentes reutilizables ── */
 @layer components {
     .btn-primary {
         @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-gray-900 hover:bg-gray-800 transform hover:scale-105 hover:shadow-lg hover:shadow-black/10 transition-all duration-300 cursor-pointer;
@@ -73,7 +81,6 @@
     }
 }
 
-/* ── Utilidades personalizadas ── */
 @layer utilities {
     .glass {
         background: rgba(255, 255, 255, 0.85);

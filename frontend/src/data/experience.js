@@ -1,12 +1,4 @@
-/**
- * Datos de experiencia profesional y formación.
- * Los campos textuales son bilingües: { en, es }.
- * Campos comunes (institución, empresa, periodo) se mantienen en formato neutro.
- */
-
-/**
- * Experiencia laboral en orden cronológico inverso.
- */
+// Newest first. The fields with text have one version per language.
 export const workExperience = [
     {
         id: 1,
@@ -27,9 +19,6 @@ export const workExperience = [
     },
 ]
 
-/**
- * Formación académica en orden cronológico inverso.
- */
 export const education = [
     {
         id: 2,

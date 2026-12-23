@@ -1,5 +1,4 @@
 <template>
-  <!-- Sección de proyectos: grid de tarjetas de proyecto. -->
   <section
     id="projects"
     class="py-16 sm:py-20 relative overflow-hidden"

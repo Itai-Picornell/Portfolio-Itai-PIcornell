@@ -48,7 +48,7 @@ jobs:
         run: npm ci
 
       # ── Paso 4: Genera el build de producción optimizado ──
-      # vite-ssg pre-renderiza / (inglés, guardado en en/index.html), /es y la página 404 en dist/
+      # vite-ssg pre-renderiza /en, /es y la página 404 en dist/
       - name: Build for production
         working-directory: frontend
         run: npm run build
@@ -68,7 +68,7 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ secrets.AWS_REGION }}
 
-      # ── Paso 6: Sube los assets con hash (JS, CSS, fuentes) con caché de 1 año ──
+      # ── Paso 6: Sube los assets con hash (JS, CSS, fuentes, imágenes) con caché de 1 año ──
       # Solo dist/assets/ lleva hash en el nombre: cada cambio crea un archivo nuevo,
       # así que pueden cachearse como 'immutable'. Aún no se borra nada: el HTML
       # publicado sigue apuntando a los assets anteriores hasta el paso 7.
@@ -77,7 +77,7 @@ jobs:
           aws s3 sync frontend/dist/assets s3://${{ secrets.S3_BUCKET_NAME }}/assets \
             --cache-control "public, max-age=31536000, immutable"
 
-      # ── Paso 6b: Sube el resto de estáticos (imágenes, favicons, robots.txt, sitemap.xml) ──
+      # ── Paso 6b: Sube el resto de estáticos (foto, favicons, robots.txt, sitemap.xml) ──
       # No llevan hash: con caché corta, si se sustituye una imagen con el mismo
       # nombre los navegadores la vuelven a pedir en como mucho una hora.
       - name: Upload other static files (short cache)

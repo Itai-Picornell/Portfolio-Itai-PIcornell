@@ -1,8 +1,4 @@
 <template>
-  <!--
-    Sección "Educación y Experiencia": muestra historial profesional y académico.
-    Los datos se gestionan desde src/data/experience.js (campos bilingües).
-  -->
   <section
     id="experience"
     class="py-16 sm:py-20 relative overflow-hidden"
@@ -18,7 +14,6 @@
         <h2 class="section-title">{{ $t('experience_section.section_title') }}</h2>
       </div>
 
-      <!-- ── Experiencia profesional ── -->
       <div class="mb-10">
         <h3 class="text-2xl font-bold text-gray-900 mb-8">
           {{ $t('experience_section.professional_subtitle') }}
@@ -58,7 +53,6 @@
         </div>
       </div>
 
-      <!-- ── Educación ── -->
       <div>
         <h3 class="text-2xl font-bold text-gray-900 mb-8">
           {{ $t('experience_section.education_subtitle') }}
@@ -93,11 +87,6 @@
 </template>
 
 <script setup>
-/**
- * ExperienceEducation.vue — Sección de experiencia profesional y educación.
- * Los datos vienen de src/data/experience.js con campos bilingües { en, es }.
- * El campo activo se selecciona con `locale.value`.
- */
 import { useI18n } from 'vue-i18n'
 import { workExperience, education } from '@/data/experience.js'
 

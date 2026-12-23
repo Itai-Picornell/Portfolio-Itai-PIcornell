@@ -1,24 +1,10 @@
 /**
- * CloudFront Function (viewer-request) — portfolio.itaipicornell.com
+ * One address per language, the same that the pages, the sitemap and hreflang use:
+ *   /en  → English, the default. The root (/) sends every visitor here.
+ *   /es  → Spanish.
  *
- * Función: portfolio-root-redirect (viewer-request de la distribución
- * E1JHS6LAXCXDAM). NO se despliega con GitHub Actions: se publica a mano
- * (consola de CloudFront o `aws cloudfront update-function` + `publish-function`).
- * Runtime: cloudfront-js-2.0.
- *
- * Una única URL por idioma, la misma que declaran canonical, hreflang y sitemap:
- *   /      → inglés (x-default). La página principal NO redirige.
- *   /es    → español.
- *
- * Reescrituras internas (el visitante y Google ven 200 en la URL pedida):
- *   /      → /en/index.html   (el HTML en inglés se guarda en en/; index.html
- *                              es la página 404, documento de error de la
- *                              distribución)
- *   /es    → /es/index.html
- *
- * Redirecciones 301 (URL absoluta, conservando ?utm_…):
- *   /en, /en/, /en/index.html, /index.html → /
- *   /es/, /es/index.html                   → /es
+ * Any other form of those addresses gets one 301 and keeps its query (?utm_...).
+ * Missing files get a 403 from S3, and CloudFront sends the 404 page.
  */
 var SITE_URL = 'https://portfolio.itaipicornell.com';
 
@@ -26,26 +12,19 @@ function handler(event) {
     var request = event.request;
     var uri = request.uri;
 
-    if (uri === '/') {
-        request.uri = '/en/index.html';
-        return request;
-    }
-    if (uri === '/es') {
-        request.uri = '/es/index.html';
-        return request;
-    }
-
     var query = queryString(request.querystring);
 
-    if (uri === '/index.html' || /^\/en(\/|\/index\.html)?$/.test(uri)) {
-        return redirect(SITE_URL + '/' + query);
-    }
-    if (/^\/es\/(index\.html)?$/.test(uri)) {
-        return redirect(SITE_URL + '/es' + query);
+    if (uri === '/' || uri === '/index.html') {
+        return redirect(SITE_URL + '/en' + query);
     }
 
-    // Resto: directorios → su index.html; rutas sin extensión → <ruta>/index.html.
-    // Lo que no existe en S3 devuelve 403 y CloudFront sirve la página 404.
+    // /en/ and /en/index.html → /en, and the same for /es
+    var page = uri.match(/^\/(en|es)\/(index\.html)?$/);
+    if (page) {
+        return redirect(SITE_URL + '/' + page[1] + query);
+    }
+
+    // Folders and addresses without extension: use their index.html
     if (uri.endsWith('/')) {
         request.uri = uri + 'index.html';
     } else if (uri.indexOf('.') === -1) {
@@ -72,7 +51,8 @@ function redirect(location) {
         statusDescription: 'Moved Permanently',
         headers: {
             location: { value: location },
-            'cache-control': { value: 'public, max-age=3600' },
+            // If browsers kept an old redirect, a change here could send them in circles
+            'cache-control': { value: 'no-cache' },
         },
     };
 }
