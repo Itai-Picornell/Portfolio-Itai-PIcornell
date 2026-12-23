@@ -2,7 +2,7 @@
 
 ## About
 
-Personal portfolio built with Vue 3 and Vite, **pre-rendered to static HTML** with vite-ssg (one page per language: English at `/`, Spanish at `/es`) and hosted on AWS. The pages are stored in a private S3 bucket and served through CloudFront. Deployments are automated with GitHub Actions.
+Personal portfolio built with Vue 3 and Vite, **pre-rendered to static HTML** with vite-ssg (one page per language: English at `/en`, Spanish at `/es`) and hosted on AWS. The pages are stored in a private S3 bucket and served through CloudFront. Deployments are automated with GitHub Actions.
 
 ## Infrastructure
 
@@ -47,17 +47,22 @@ Every pull request runs [`checks.yml`](.github/workflows/checks.yml), which has 
 
 ### Deployment
 
-A GitHub Actions workflow runs on every push to `main` that changes files in `frontend/` or `.github/`. It does the following:
+Every push to `main` that changes `frontend/` runs [`deploy.yml`](.github/workflows/deploy.yml). It has two separate jobs:
 
-1. **Checkout** — Clones the repository.
-2. **Setup Node.js 24** — Configures the runtime with npm cache from `package-lock.json`.
-3. **Install dependencies** — Runs `npm ci` for a clean, reproducible install.
-4. **Build** — Pre-renders each language to static HTML and compiles fingerprinted assets (`npm run build`).
-5. **Test** — `npm test` checks the CloudFront Function's rewrites and redirects, and that each built page has the right language, title, canonical URL and robots tag. Nothing is uploaded if it fails.
-6. **AWS authentication** — Assumes an IAM role through **OIDC**: GitHub exchanges a signed token for temporary credentials, so no long-lived AWS keys are stored.
-7. **Upload to S3** — Fingerprinted files in `assets/` (JS, CSS, fonts, images) get a 1-year `immutable` cache header. Files without a hash in their name (the photo, favicons, `robots.txt`, `sitemap.xml`) get a 1-hour cache, so a change shows up quickly.
-8. **Upload the HTML** — Deployed separately with `no-cache` headers so browsers always fetch the latest version. Only then are obsolete assets deleted, so a visitor never gets an HTML page that points to deleted files.
-9. **Invalidate CloudFront cache** — Issues a full invalidation (`/*`) so updated content is served from all edge locations.
+1. **Build** — installs the packages, builds one HTML page per language and runs the tests: language, title, canonical address and redirects of each page. This job runs code from other people, so it has no access to AWS.
+2. **Deploy** — gets temporary AWS credentials through **OIDC**, without stored keys. Its role can only change the files of this site and clear its cache, and only from the `main` branch.
+
+The deploy uploads the new files first and deletes the old ones last, so a visitor never gets a page that needs a missing file:
+
+| Files | Browser cache | Reason |
+|---|---|---|
+| `assets/` (code, styles, fonts and images) | 1 year | Their name changes with their content |
+| Photo, icons, `robots.txt`, `sitemap.xml` | 1 hour | Their name never changes |
+| HTML pages | None | A new version appears at once. CloudFront keeps a copy until the next deploy |
+
+### Infrastructure changes
+
+[`plan.yml`](.github/workflows/plan.yml) compares the Terraform code with the real account, with a role that can only read. It runs when `infra/` changes, and every Monday to find changes made by hand. The `apply` is always a manual step.
 
 ## Run it locally
 
