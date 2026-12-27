@@ -56,3 +56,11 @@ resource "aws_route53_record" "certificate" {
   ttl     = 300
   records = [each.value.resource_record_value]
 }
+
+# Waits until ACM has checked the domain. CloudFront does not accept a pending certificate.
+resource "aws_acm_certificate_validation" "site" {
+  region = "us-east-1"
+
+  certificate_arn         = aws_acm_certificate.site.arn
+  validation_record_fqdns = [for record in aws_route53_record.certificate : record.fqdn]
+}
