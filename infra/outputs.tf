@@ -12,8 +12,3 @@ output "name_servers" {
   description = "Values of the NS record for portfolio in the zone of itaipicornell.com"
   value       = aws_route53_zone.site.name_servers
 }
-
-output "site_address" {
-  description = "Address to test the site before the domain moves"
-  value       = "https://${aws_cloudfront_distribution.site.domain_name}"
-}

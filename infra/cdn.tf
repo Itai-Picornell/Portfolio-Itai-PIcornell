@@ -34,6 +34,7 @@ resource "aws_cloudfront_distribution" "site" {
   #checkov:skip=CKV_AWS_310:One bucket is enough for a site that can be uploaded again in minutes
   #checkov:skip=CKV_AWS_374:The site is for visitors of any country
   #checkov:skip=CKV2_AWS_47:The firewall has the Log4j rule. Checkov cannot read rules made in a loop.
+  aliases             = [aws_route53_zone.site.name]
   comment             = "Portfolio"
   enabled             = true
   is_ipv6_enabled     = true
@@ -93,7 +94,8 @@ resource "aws_cloudfront_distribution" "site" {
   }
 }
 
-# The Free plan costs 0 USD and has no extra charges. It includes the firewall, which costs money without a plan.
+# The Free plan costs 0 USD and has no extra charges. It includes the firewall and the DNS zone,
+# which cost money without a plan.
 resource "aws_pricingplanmanager_subscription" "site" {
   plan_family = "CloudFront"
   plan_tier   = "FREE"
@@ -101,5 +103,6 @@ resource "aws_pricingplanmanager_subscription" "site" {
   resource_arns = [
     aws_cloudfront_distribution.site.arn,
     aws_wafv2_web_acl.site.arn,
+    aws_route53_zone.site.arn,
   ]
 }

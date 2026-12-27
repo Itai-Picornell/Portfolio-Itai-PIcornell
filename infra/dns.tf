@@ -11,15 +11,14 @@ resource "aws_route53_zone" "site" {
   }
 }
 
-# The site that is still in the management account. The next step of the migration changes it to the new distribution.
 resource "aws_route53_record" "site" {
   zone_id = aws_route53_zone.site.zone_id
   name    = aws_route53_zone.site.name
   type    = "A"
 
   alias {
-    name                   = "d2ws04g554gmm2.cloudfront.net"
-    zone_id                = aws_cloudfront_distribution.site.hosted_zone_id # The same for every distribution
+    name                   = aws_cloudfront_distribution.site.domain_name
+    zone_id                = aws_cloudfront_distribution.site.hosted_zone_id
     evaluate_target_health = false
   }
 }

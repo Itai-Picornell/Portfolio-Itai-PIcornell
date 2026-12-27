@@ -11,13 +11,13 @@ The application runs on the following AWS services:
 | Service | Role |
 |---|---|
 | **Amazon Route 53** | DNS management. Points the custom domain to the CloudFront distribution via an `A` alias record. |
-| **Amazon CloudFront** | CDN. Caches and serves the static files from edge locations, enforcing HTTPS-only traffic. A CloudFront Function ([`infra/cloudfront/viewer-request.js`](infra/cloudfront/viewer-request.js)) serves each language from its HTML file (`/en` and `/es`), sends the root to `/en`, and redirects any other form of those addresses with one 301. It is published manually, not by the pipeline. |
+| **Amazon CloudFront** | CDN. Caches and serves the static files from edge locations, enforcing HTTPS-only traffic. A CloudFront Function ([`infra/cloudfront/viewer-request.js`](infra/cloudfront/viewer-request.js)) serves each language from its HTML file (`/en` and `/es`), sends the root to `/en`, and redirects any other form of those addresses with one 301. Terraform manages it. |
 | **AWS Certificate Manager (ACM)** | Provides the SSL/TLS certificate attached to CloudFront for HTTPS. Renewal is automatic. |
 | **Amazon S3** | Origin storage. Holds the compiled static assets in a private bucket. Public access is blocked — CloudFront reaches S3 through an Origin Access Control (OAC) policy. |
 
 ### Infrastructure as code
 
-The [`infra/`](infra) folder describes the AWS account of the site with Terraform: the private bucket, the CloudFront distribution with its firewall and security headers, the DNS zone of its subdomain, the certificate and the role that GitHub uses to publish. The site is moving to that account step by step, with no downtime.
+The [`infra/`](infra) folder describes the AWS account of the site with Terraform: the private bucket, the CloudFront distribution with its firewall and security headers, the DNS zone of its subdomain, the certificate and the role that GitHub uses to publish.
 
 ### Architecture Diagram
 
