@@ -1,10 +1,10 @@
 output "distribution_id" {
-  description = "Value for the CLOUDFRONT_DISTRIBUTION_ID secret in GitHub"
+  description = "Value for DISTRIBUTION_ID in deploy.yml"
   value       = aws_cloudfront_distribution.site.id
 }
 
 output "github_deploy_role_arn" {
-  description = "Value for the AWS_ROLE_ARN secret in GitHub"
+  description = "Value for the AWS_DEPLOY_ROLE_ARN secret in GitHub"
   value       = aws_iam_role.github_deploy.arn
 }
 

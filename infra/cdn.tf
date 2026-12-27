@@ -33,8 +33,6 @@ resource "aws_cloudfront_distribution" "site" {
   #checkov:skip=CKV_AWS_86:The Free plan has no access logs, and the site has no personal data
   #checkov:skip=CKV_AWS_310:One bucket is enough for a site that can be uploaded again in minutes
   #checkov:skip=CKV_AWS_374:The site is for visitors of any country
-  #checkov:skip=CKV_AWS_174:The domain and its certificate come in the next step of the migration
-  #checkov:skip=CKV2_AWS_42:The domain and its certificate come in the next step of the migration
   #checkov:skip=CKV2_AWS_47:The firewall has the Log4j rule. Checkov cannot read rules made in a loop.
   comment             = "Portfolio"
   enabled             = true
@@ -89,7 +87,9 @@ resource "aws_cloudfront_distribution" "site" {
   }
 
   viewer_certificate {
-    cloudfront_default_certificate = true
+    acm_certificate_arn      = aws_acm_certificate_validation.site.certificate_arn
+    ssl_support_method       = "sni-only"
+    minimum_protocol_version = "TLSv1.2_2021"
   }
 }
 
