@@ -19,7 +19,6 @@ export const projects = [
         imageHeight: 1689,
         technologies: ['Lambda', 'API Gateway', 'DynamoDB', 'Bedrock', 'Transcribe', 'Cognito', 'S3', 'CloudFront', 'Route 53', 'ACM', 'EventBridge', 'Parameter Store', 'GitHub Actions'],
         githubUrl: 'https://github.com/Itai-Picornell/FamilyHub',
-        liveUrl: 'https://casa.itaipicornell.com',
     },
     {
         id: 2,
