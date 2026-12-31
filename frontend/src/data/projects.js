@@ -19,6 +19,7 @@ export const projects = [
         imageWidth: 2022,
         imageHeight: 1616,
         technologies: ['Control Tower', 'Organizations', 'IAM Identity Center', 'CloudTrail', 'AWS Config', 'IAM Access Analyzer', 'AWS Budgets', 'Terraform', 'GitHub Actions'],
+        githubUrl: 'https://github.com/Itai-Picornell/aws-landing-zone',
     },
     {
         id: 3,
