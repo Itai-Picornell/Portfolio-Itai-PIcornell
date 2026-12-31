@@ -12,8 +12,8 @@ export const workExperience = [
             es: 'Febrero 2026 - Junio 2026',
         },
         description: {
-            en: 'This internship has given me an in-depth understanding of the professional Software Development Life Cycle (SDLC). My role centered on creating and configuring Development and Staging environments on Linux servers, deploying existing enterprise architectures, and managing the underlying infrastructure. I worked with CI/CD pipelines to automate continuous delivery, building a perspective oriented towards the architecture, operations, and security of production systems.',
-            es: 'Estas prácticas me han permitido conocer en profundidad el ciclo de vida del desarrollo de software (SDLC) en un entorno profesional. Mi rol se centró en la creación y configuración de entornos de Desarrollo y Staging sobre servidores Linux, el despliegue de arquitecturas empresariales ya existentes y la gestión de la infraestructura subyacente. Trabajé con pipelines de CI/CD para automatizar la entrega continua, consolidando una visión orientada a la arquitectura, la operación y la seguridad de los sistemas en producción.',
+            en: 'I set up development and staging environments on Linux servers, deployed existing Laravel and Angular applications and looked after the infrastructure they ran on. I also worked with CI/CD pipelines to automate the releases. It gave me a practical view of how software is built, run and protected in a company.',
+            es: 'Preparé entornos de desarrollo y staging en servidores Linux, desplegué aplicaciones que ya existían, hechas con Laravel y Angular, y me encargué de la infraestructura donde funcionaban. También trabajé con pipelines de CI/CD para automatizar las entregas. Me dio una visión práctica de cómo se construye, se opera y se protege el software en una empresa.',
         },
         technologies: ['Linux', 'Bitbucket CI/CD', 'SDLC', 'Infrastructure'],
     },
@@ -23,8 +23,8 @@ export const education = [
     {
         id: 2,
         degree: {
-            en: 'BSc Cyber Security (Hons)',
-            es: 'BSc Cyber Security (Hons)',
+            en: 'BSc (Hons) Cyber Security',
+            es: 'BSc (Hons) Cyber Security',
         },
         institution: 'York St John University',
         period: {
