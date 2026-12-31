@@ -48,7 +48,7 @@ export const projects = [
             es: 'Web oficial del grupo, serverless en AWS, con tienda y un CMS propio para gestionar contenidos y pedidos. Vive en su propia cuenta de AWS y su infraestructura está escrita con Terraform: 11 Lambdas con un rol cada una, dos APIs separadas y AWS WAF delante de las webs. Cada cambio pasa controles de seguridad en GitHub Actions antes de publicarse, sin claves de acceso guardadas.',
         },
         image: giencoDiagram,
-        imageWidth: 2260,
+        imageWidth: 2350,
         imageHeight: 1580,
         technologies: ['CloudFront', 'AWS WAF', 'S3', 'API Gateway', 'Lambda', 'DynamoDB', 'Cognito', 'Amazon SES', 'CloudWatch', 'ACM', 'Route 53', 'Cloudflare', 'Terraform', 'GitHub Actions'],
         githubUrl: 'https://github.com/Itai-Picornell/Gienco-Web',
