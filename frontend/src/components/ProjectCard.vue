@@ -16,10 +16,10 @@
         loading="lazy"
       />
 
-      <!-- Buttons shown on hover and with the keyboard -->
+      <!-- Shown on hover and with the keyboard -->
       <div
         class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100
-               transition-opacity duration-300 flex items-center justify-center gap-4"
+               transition-opacity duration-300 flex items-center justify-center"
       >
         <button
           class="p-3 rounded-full glass text-gray-900 hover:text-gray-600 hover:scale-110 transition-all duration-200"
@@ -28,30 +28,6 @@
         >
           <AppIcon name="expand" class="w-5 h-5" />
         </button>
-
-        <a
-          v-if="project.githubUrl"
-          :href="project.githubUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="p-3 rounded-full glass text-gray-900 hover:text-gray-600 hover:scale-110 transition-all duration-200"
-          :aria-label="$t('projects_section.aria_github', { title: project.title[locale] })"
-          @click.stop
-        >
-          <AppIcon name="github" class="w-5 h-5" />
-        </a>
-
-        <a
-          v-if="project.liveUrl"
-          :href="project.liveUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="p-3 rounded-full glass text-gray-900 hover:text-gray-600 hover:scale-110 transition-all duration-200"
-          :aria-label="$t('projects_section.aria_live', { title: project.title[locale] })"
-          @click.stop
-        >
-          <AppIcon name="external" class="w-5 h-5" />
-        </a>
       </div>
 
       <div class="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -80,16 +56,16 @@
         </span>
       </div>
 
-      <!-- Touch screens have no hover, so the links are here too -->
       <div
         v-if="project.githubUrl || project.liveUrl"
-        class="flex gap-3 mt-4 pt-4 border-t border-gray-100 md:hidden"
+        class="flex gap-3 mt-4 pt-4 border-t border-gray-100"
       >
         <a
           v-if="project.githubUrl"
           :href="project.githubUrl"
           target="_blank"
           rel="noopener noreferrer"
+          :aria-label="$t('projects_section.aria_github', { title: project.title[locale] })"
           class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors duration-200"
         >
           <AppIcon name="github" class="w-4 h-4" />
@@ -100,6 +76,7 @@
           :href="project.liveUrl"
           target="_blank"
           rel="noopener noreferrer"
+          :aria-label="$t('projects_section.aria_live', { title: project.title[locale] })"
           class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors duration-200"
         >
           <AppIcon name="external" class="w-4 h-4" />
