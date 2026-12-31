@@ -61,7 +61,6 @@ export default defineConfig({
     },
     ssgOptions: {
         script: 'async',
-        formatting: 'minify',
         dirStyle: 'nested',
         // '/404' does not match any route, so it renders the error page
         includedRoutes: () => ['/en', '/es', '/404'],

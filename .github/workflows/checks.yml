@@ -34,8 +34,18 @@ jobs:
       - name: Install packages
         run: npm ci --ignore-scripts
 
+      # One exception: html-minifier-terser comes with vite-ssg and has no fixed version yet. This site does not load it.
+      # When vite-ssg has a fix, go back to: npm audit --audit-level=high
       - name: Look for known vulnerabilities
-        run: npm audit --audit-level=high
+        run: |
+          npm audit --json > "$RUNNER_TEMP/audit.json" || true
+          jq --raw-output --exit-status '
+            [.vulnerabilities[].via[] | objects
+              | select(.severity == "high" or .severity == "critical")
+              | select(.name != "html-minifier-terser")
+              | "\(.name): \(.title) \(.url)"] | unique
+            | if length == 0 then "Nothing new" else (.[] , false) end
+          ' "$RUNNER_TEMP/audit.json"
 
       - name: Build
         run: npm run build
